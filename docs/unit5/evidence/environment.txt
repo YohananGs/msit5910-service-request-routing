@@ -1,0 +1,6 @@
+Python 3.12.16
+Flask==3.1.2
+Werkzeug==3.1.9
+pytest==8.4.2
+coverage==7.18.0
+Evidence execution: preparation environment, not student Windows.

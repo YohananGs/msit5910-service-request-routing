@@ -1,9 +1,3 @@
-# System Design
+# Design sources
 
-This folder will contain:
-- System architecture diagram and editable source
-- Module specifications with inputs, outputs, and methods
-- Data model and component interactions
-- Design decisions linked to requirements
-
-Design artifacts will be updated alongside related documentation and code.
+architecture.dot and its rendered SVG/PNG preserve the planned architecture. The application Architecture page maps implemented modules and pending simulation/evaluation.
