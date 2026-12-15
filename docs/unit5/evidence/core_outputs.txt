@@ -1,0 +1,6 @@
+Rotation ignores duty: expected=T01, actual=T01 PASS
+Workload excludes off-duty: expected=T02, actual=T02 PASS
+Fewest open tickets: expected=T02, actual=T02 PASS
+Fixed-ID tie: expected=T01, actual=T01 PASS
+No eligible staff: expected=None, actual=None PASS
+Negative count: ValueError PASS
