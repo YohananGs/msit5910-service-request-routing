@@ -1,0 +1,21 @@
+digraph architecture {
+graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep="0.3",ranksep="0.45",fontname="Times-Roman",fontsize=16];
+node [shape=box,style="rounded,filled",fillcolor="#F3F5F7",color="#485969",fontname="Times-Roman",fontsize=16,margin="0.15,0.11"];
+edge [fontname="Times-Roman",fontsize=12,color="#485969",arrowsize=0.7];
+user [label="Coordinator / technician",fillcolor="white"];
+m1 [label="M1 Browser interface\nIntake, review, explanations"];
+m2 [label="M2 Identity and permissions\nSession and role checks"];
+m7 [label="M7 Simulation runner\nSeeded events, common reviews"];
+m3 [label="M3 Intake validation\nCategory, ID, arrival"];
+m5 [label="M5 Assignment service / repository\nFresh state + atomic transaction",fillcolor="#DDE8F0"];
+m4 [label="M4 Pure routing engine\nBaseline / proposed rule"];
+m6 [label="M6 Audit and security logging\nReason, actor, old/new state"];
+db [shape=cylinder,label="SQLite\nTickets, qualifications, duty, runs",fillcolor="#E7ECEF"];
+m8 [label="M8 Evaluation and export\nTiming, workload, synthetic CSV"];
+out [label="Charts / selected outputs",fillcolor="white"];
+user->m1 [label="request / result",dir=both];m1->m2 [label="protected actions"];m2->m3 [label="authorized request"];m7->m3 [label="synthetic arrivals"];
+m3->m5 [label="validated ticket"];m5->m1 [label="stored result",style=dashed,constraint=false];m7->m5 [label="completion / review"];
+m5->m4 [label="snapshot / decision",dir=both];m5->db [label="transactional read / write",dir=both];m5->m6 [label="audit in same transaction"];
+m6->db [label="business history"];m6->log [label="rejection / failure"];log [label="Protected local log",shape=note,fillcolor="white"];
+db->m8 [label="read-only results"];m8->out;
+{rank=same;m2;m7;} {rank=same;m4;m5;} {rank=same;db;m6;} }

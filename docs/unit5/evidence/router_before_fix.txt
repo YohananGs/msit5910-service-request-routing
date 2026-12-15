@@ -1,0 +1,49 @@
+........FFF.                                                             [100%]
+=================================== FAILURES ===================================
+__________________ test_invalid_workload_counts_rejected[-1] ___________________
+
+bad = -1
+
+    @pytest.mark.parametrize('bad', [-1, 1.5, True])
+    def test_invalid_workload_counts_rejected(bad):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_router_unit.py:46: Failed
+__________________ test_invalid_workload_counts_rejected[1.5] __________________
+
+bad = 1.5
+
+    @pytest.mark.parametrize('bad', [-1, 1.5, True])
+    def test_invalid_workload_counts_rejected(bad):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_router_unit.py:46: Failed
+_________________ test_invalid_workload_counts_rejected[True] __________________
+
+bad = True
+
+    @pytest.mark.parametrize('bad', [-1, 1.5, True])
+    def test_invalid_workload_counts_rejected(bad):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_router_unit.py:46: Failed
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_router_unit.py::test_invalid_workload_counts_rejected[-1]
+FAILED tests/test_router_unit.py::test_invalid_workload_counts_rejected[1.5]
+FAILED tests/test_router_unit.py::test_invalid_workload_counts_rejected[True]
+3 failed, 9 passed, 1 warning in 0.38s

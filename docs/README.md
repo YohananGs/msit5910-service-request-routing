@@ -1,9 +1,3 @@
-# Project Documentation
+# Documentation
 
-This folder will contain:
-- System requirements and acceptance criteria
-- Project planning and progress records
-- Technical report source documents
-- Evaluation methods and test documentation
-
-Documents will distinguish planned work from completed implementation.
+Unit 4 demonstration files are retained for context. The unit5 directory records the current validation evidence, actual discovered boundary defect, test scope, and publication status. Planned simulation/evaluation is distinguished from implemented request handling.
